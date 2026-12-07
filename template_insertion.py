@@ -1,9 +1,11 @@
 import cv2
 import numpy as np
 import glob
+import os
 import pickle
+import sys
 
-from pdf2table.imageProcessing import imageEdit,detectLine,createSkeletonImage
+from pdf2table.imageProcessing import createSkeletonImage
 
 def insert_template(path):
     try:
@@ -53,5 +55,7 @@ def write_in_file(descriptors,count):
     with open("count",'wb') as f:
         pickle.dump(count,f)
 
-if __name__==__main__:
-	insert_template("Paste path to your image folder")
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(f"usage: python {sys.argv[0]} <folder of .jpg page images>")
+    insert_template(os.path.join(sys.argv[1], ""))

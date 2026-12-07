@@ -1,9 +1,11 @@
 import cv2
 import numpy as np
 import glob
+import os
 import pickle
+import sys
 
-from pdf2table.imageProcessing import imageEdit,detectLine,createSkeletonImage
+from pdf2table.imageProcessing import createSkeletonImage
 
 def test_image(path):
     cv_img = []
@@ -91,5 +93,7 @@ def match_image(descriptors,count):
             pickle.dump(count,f)
 
 
-if __name__==__main__:
-	test_image("Paste path to your image folder")
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(f"usage: python {sys.argv[0]} <folder of .jpg page images>")
+    test_image(os.path.join(sys.argv[1], ""))

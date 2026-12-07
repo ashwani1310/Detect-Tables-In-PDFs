@@ -179,7 +179,7 @@ def detect_contours_vertical(img, shape=45):
 
     edges = cv2.Canny(not_vertical, 50, 150, apertureSize=3)
     ret, thresh = cv2.threshold(edges, 127, 255, 0)
-    im2, contours, hierarchy = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+    contours = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)[-2]  # works across OpenCV 3 and 4
     return contours
 
 
@@ -214,5 +214,5 @@ def detect_contours_horizontal(img):
 
     edges = cv2.Canny(horizontal, 50, 150, apertureSize=3)
     ret, thresh = cv2.threshold(edges, 127, 255, 0)
-    im2, contours, hierarchy = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+    contours = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)[-2]  # works across OpenCV 3 and 4
     return contours

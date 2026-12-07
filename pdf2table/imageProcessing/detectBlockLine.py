@@ -31,7 +31,7 @@ def detectBlockLine(page, pageWidth, pageHeight, left, top, right, bottom):
     # print("shape =>", img.shape)
     adjustedImage = adjustCoordinates.adjustImage(pageWidth, pageHeight, img)
     p1, p2, p3, p4 = adjustCoordinates.adjustCoordinates([left, top, right, bottom], pageWidth, pageHeight)
-    print "coordinates", p1, p2, p3, p4
+    print("coordinates", p1, p2, p3, p4)
     copyImage = np.copy(img)
 
     # detect lines
